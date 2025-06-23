@@ -28,7 +28,7 @@ logger = logging.getLogger(__name__)
 
 # Telegram bot setup
 TELEGRAM_BOT_TOKEN = os.getenv('TELEGRAM_BOT_TOKEN')
-TELEGRAM_CHAT_ID = os.getenv('TELEGRAM_CHAT_ID')
+TELEGRAM_CHAT_IDS = os.getenv('TELEGRAM_CHAT_ID')
 
 API_URL = "https://api.schengenvisaappointments.com/api/visa-list/?format=json"
 
