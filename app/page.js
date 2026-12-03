@@ -550,7 +550,7 @@ export default function Home() {
               <div className="form-group">
                 <label>
                   <i className="fas fa-id-card"></i>
-                  Chat ID
+                  Chat ID (BİRDEN FAZLA KULLANICIYA GÖNDERMEK İÇİN ID ALARINI ',' İLE AYIRINIZ)
                 </label>
                 <input
                   type="text"

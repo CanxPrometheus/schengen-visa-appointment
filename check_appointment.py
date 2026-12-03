@@ -28,7 +28,7 @@ logger = logging.getLogger(__name__)
 
 # Telegram bot setup
 TELEGRAM_BOT_TOKEN = os.getenv('TELEGRAM_BOT_TOKEN')
-TELEGRAM_CHAT_ID = os.getenv('TELEGRAM_CHAT_ID')
+TELEGRAM_CHAT_IDS = os.getenv('TELEGRAM_CHAT_ID')
 
 API_URL = "https://api.schengenvisaappointments.com/api/visa-list/?format=json"
 
@@ -123,14 +123,19 @@ class AppointmentChecker:
                 await asyncio.sleep(5)  # Hata durumunda 5 saniye bekle
 
     async def send_notification(self, message):
-        """Bildirim gönder"""
+        """Telegram bildirimi gönder"""
         logger.info(message)
-        
-        if self.application and TELEGRAM_CHAT_ID:
+
+        if self.application and TELEGRAM_CHAT_IDS:
             try:
-                await self.application.bot.send_message(chat_id=TELEGRAM_CHAT_ID, text=message)
+                chat_ids = [chat_id.strip() for chat_id in TELEGRAM_CHAT_IDS.split(",")]
+                for chat_id in chat_ids:
+                    try:
+                        await self.application.bot.send_message(chat_id=chat_id, text=message)
+                    except Exception as e:
+                        logger.error(f"Telegram bildirimi {chat_id} için gönderilemedi: {str(e)}")
             except Exception as e:
-                logger.error(f"Telegram bildirimi gönderilemedi: {str(e)}")
+                logger.error(f"Telegram chat ID'leri işlenirken hata oluştu: {str(e)}")
 
     async def check_appointments(self):
         """API'den randevu kontrolü yap"""
